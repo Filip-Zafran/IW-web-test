@@ -154,10 +154,10 @@ body.film-page{background:#fff;color:var(--fp-ink);font-family:'Source Sans Pro'
 
 /* Keep the hero copy very light grey over the moving footage. */
 .film-hero-copy .film-kicker,.film-hero-copy h1,.film-hero-copy>p:not(.film-kicker){
-  color:#D3D3D3!important;
+  color:#C0C0C0!important;
   text-shadow:0 1px 4px #0009;
 }
-.film-hero-copy h1 span{color:#D3D3D3!important}
+.film-hero-copy h1 span{color:#C0C0C0!important}
 
 /* Keep all team copy light grey against the dark section background. */
 .film-team,
