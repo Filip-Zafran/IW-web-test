@@ -152,12 +152,12 @@ body.film-page{background:#fff;color:var(--fp-ink);font-family:'Source Sans Pro'
 .brief-attachment-name.has-error{color:#a11616}
 @media(prefers-reduced-motion:reduce){.brief-upload-drop{transition:none}}
 
-/* Keep the hero copy a brighter light grey over the moving footage. */
+/* Keep the hero copy very light grey over the moving footage. */
 .film-hero-copy .film-kicker,.film-hero-copy h1,.film-hero-copy>p:not(.film-kicker){
-  color:#dedede!important;
+  color:#f2f2f2!important;
   text-shadow:0 1px 4px #0009;
 }
-.film-hero-copy h1 span{color:#dedede!important}
+.film-hero-copy h1 span{color:#f2f2f2!important}
 
 /* Keep all team copy light grey against the dark section background. */
 .film-team,
