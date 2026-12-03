@@ -158,3 +158,19 @@ body.film-page{background:#fff;color:var(--fp-ink);font-family:'Source Sans Pro'
   text-shadow:0 1px 4px #0009;
 }
 .film-hero-copy h1 span{color:#dedede!important}
+
+/* Keep every part of the team section readable against its dark background. */
+.film-team,
+.film-team .film-kicker,
+.film-team h2,
+.film-team h2 i,
+.film-team>div:first-child>p:not(.film-kicker),
+.film-team .team-languages span,
+.film-team .team-people article>span,
+.film-team .team-people h3,
+.film-team .team-people article>a,
+.film-team .team-network p{
+  color:#dedede!important;
+}
+.film-team .team-languages span{border-color:#dedede!important}
+.film-team .team-people article>a{border-bottom-color:#dedede!important}
