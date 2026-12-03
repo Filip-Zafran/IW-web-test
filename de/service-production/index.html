@@ -142,7 +142,17 @@
     <div class="iw-ticker ticker-teal ticker-stack" style="--stack:7" aria-hidden="true"><div class="iw-ticker-track"><span>FÖRDERUNG // VORAUSSETZUNGEN // KLARE BUDGETS // KEINE ANNAHMEN // FÖRDERUNG // VORAUSSETZUNGEN // KLARE BUDGETS // KEINE ANNAHMEN //</span><span>FÖRDERUNG // VORAUSSETZUNGEN // KLARE BUDGETS // KEINE ANNAHMEN // FÖRDERUNG // VORAUSSETZUNGEN // KLARE BUDGETS // KEINE ANNAHMEN //</span></div></div>
 
     <section class="film-contact" id="brief"><div><p class="film-kicker">// SENDE UNS DEIN BRIEFING</p><h2>Planen wir<br>deinen <i>Dreh.</i></h2><p class="contact-lead">Erzähl uns, was du schon weißt. Wir melden uns mit den passenden Fragen zur Produktion.</p><a href="mailto:hello@instantwaves.com?subject=Produktionsservice%20production%20services%20in%20Deutschland" class="film-contact-link">hello@instantwaves.com <span>↗</span></a><a href="tel:+493024723666" class="film-phone">+49 (0)30 24 72 36 66</a></div>
-      <form class="brief-form" id="production-service-brief-form"><div class="brief-form-grid"><label>Produktionsfirma<input name="company" autocomplete="organization" required></label><label>Dein Name<input name="name" autocomplete="name" required></label><label>Geschäftliche E-Mail<input type="email" name="email" autocomplete="email" required></label><label>Projektformat<select name="format"><option>Produktionsservice / Werbefilm</option><option>Branded Content</option><option>Fotokampagne</option><option>Sonstiges</option></select></label><label>Drehort(e)<input name="locations" placeholder="Stadt / Region / noch offen"></label><label>Geplante Drehtage<input name="dates" placeholder="Datum oder Zeitraum"></label><label>Geschätzte Drehtage<input name="shoot_days" type="number" min="1" placeholder="z. B. 3"></label><label>Budgetrahmen<select name="budget"><option value="">Bitte auswählen</option><option>Unter 25.000 €</option><option>25.000–75.000 €</option><option>75.000–150.000 €</option><option>150.000 €+</option><option>Noch zu besprechen</option></select></label><label class="brief-full">Benötigte Produktionsunterstützung<textarea name="support" rows="3" placeholder="Motive, Genehmigungen, Crew, Technik, Reise, Casting, Postproduktion oder weitere Bedarfe"></textarea></label><label class="brief-full">Erzähl uns vom Projekt<textarea name="brief" rows="4" placeholder="Kreatividee, Agentur, Regie, Deliverables, Timing und weitere hilfreiche Infos"></textarea></label></div><button class="film-button" type="submit">E-Mail-Briefing vorbereiten <span>↗</span></button><p class="brief-help" id="brief-status" role="status">Deine Angaben werden in einer E-Mail an unser Produktionsteam geöffnet.</p></form>
+      <form class="brief-form" id="production-service-brief-form"><div class="brief-form-grid"><label>Produktionsfirma<input name="company" autocomplete="organization" required></label><label>Dein Name<input name="name" autocomplete="name" required></label><label>Geschäftliche E-Mail<input type="email" name="email" autocomplete="email" required></label><label>Projektformat<select name="format"><option>Produktionsservice / Werbefilm</option><option>Branded Content</option><option>Fotokampagne</option><option>Sonstiges</option></select></label><label>Drehort(e)<input name="locations" placeholder="Stadt / Region / noch offen"></label><label>Geplante Drehtage<input name="dates" placeholder="Datum oder Zeitraum"></label><label>Geschätzte Drehtage<input name="shoot_days" type="number" min="1" placeholder="z. B. 3"></label><label>Budgetrahmen<select name="budget"><option value="">Bitte auswählen</option><option>Unter 25.000 €</option><option>25.000–75.000 €</option><option>75.000–150.000 €</option><option>150.000 €+</option><option>Noch zu besprechen</option></select></label><label class="brief-full">Benötigte Produktionsunterstützung<textarea name="support" rows="3" placeholder="Motive, Genehmigungen, Crew, Technik, Reise, Casting, Postproduktion oder weitere Bedarfe"></textarea></label><label class="brief-full">Erzähl uns vom Projekt<textarea name="brief" rows="4" placeholder="Kreatividee, Agentur, Regie, Deliverables, Timing und weitere hilfreiche Infos"></textarea></label>
+            <div class="brief-full brief-upload-field">
+              <label for="brief-attachment">Datei anhängen (optional)</label>
+              <label class="brief-upload-drop" for="brief-attachment" tabindex="0" role="button" aria-describedby="brief-attachment-help">
+                <strong>Datei hier ablegen oder zum Auswählen klicken</strong>
+                <span id="brief-attachment-help">PDF, DOC, DOCX, PPT, PPTX, JPG oder PNG · max. 10 MB</span>
+                <span class="brief-upload-note">Bitte füge die Datei nach dem Auswählen manuell an die E-Mail an.</span>
+              </label>
+              <input id="brief-attachment" class="brief-attachment" type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png">
+              <span class="brief-attachment-name" id="brief-attachment-name" aria-live="polite">Keine Datei ausgewählt</span>
+            </div></div><button class="film-button" type="submit">Angebot in 1 Std. <span>↗</span></button><p class="brief-help" id="brief-status" role="status">Deine Angaben werden in einer E-Mail an unser Produktionsteam geöffnet.</p></form>
     </section>
     <div class="iw-ticker ticker-pink ticker-stack" style="--stack:8" aria-hidden="true"><div class="iw-ticker-track"><span>MACHEN WIR’S MÖGLICH // LOKALE PRODUKTIONSUNTERSTÜTZUNG // VON BERLIN BIS DEUTSCHLAND // MACHEN WIR’S MÖGLICH // LOKALE PRODUKTIONSUNTERSTÜTZUNG // VON BERLIN BIS DEUTSCHLAND //</span><span>MACHEN WIR’S MÖGLICH // LOKALE PRODUKTIONSUNTERSTÜTZUNG // VON BERLIN BIS DEUTSCHLAND // MACHEN WIR’S MÖGLICH // LOKALE PRODUKTIONSUNTERSTÜTZUNG // VON BERLIN BIS DEUTSCHLAND //</span></div></div>
   </main>
@@ -163,15 +173,128 @@
       card.addEventListener('pointerleave', stopPreview);
     });
 
+    const attachmentInput = document.getElementById('brief-attachment');
+    const attachmentDrop = document.querySelector('.brief-upload-drop');
+    const attachmentName = document.getElementById('brief-attachment-name');
+    const attachmentSizeError = 'Diese Datei ist größer als 10 MB. Bitte wähle eine kleinere Datei.';
+    const attachmentTooLarge = 'Der ausgewählte Anhang ist größer als 10 MB.';
+    const attachEmailNote = 'Bitte füge die ausgewählte Datei vor dem Senden an die E-Mail an.';
+    const attachmentInvalidLabel = 'Der Anhang überschreitet die Grenze von 10 MB';
+    const maxAttachmentSize = 10 * 1024 * 1024;
+    function setAttachment(file) {
+      if (!file) return;
+      if (file.size > maxAttachmentSize) {
+        attachmentInput.value = '';
+        attachmentName.textContent = attachmentSizeError;
+        attachmentName.classList.add('has-error');
+        attachmentInput.setCustomValidity(attachmentInvalidLabel);
+        document.getElementById('brief-status').textContent = attachmentTooLarge;
+        return;
+      }
+      attachmentInput.setCustomValidity('');
+      attachmentName.textContent = file.name + ' · ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+      attachmentName.classList.remove('has-error');
+      document.getElementById('brief-status').textContent = '';
+    }
+    attachmentInput.addEventListener('change', function () { setAttachment(this.files[0]); });
+    ['dragenter', 'dragover'].forEach(function (name) {
+      attachmentDrop.addEventListener(name, function (event) { event.preventDefault(); attachmentDrop.classList.add('is-dragging'); });
+    });
+    ['dragleave', 'drop'].forEach(function (name) {
+      attachmentDrop.addEventListener(name, function (event) { event.preventDefault(); attachmentDrop.classList.remove('is-dragging'); });
+    });
+    attachmentDrop.addEventListener('drop', function (event) {
+      const file = event.dataTransfer.files[0];
+      if (!file) return;
+      const transfer = new DataTransfer(); transfer.items.add(file); attachmentInput.files = transfer.files;
+      setAttachment(file);
+    });
+    attachmentDrop.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); attachmentInput.click(); }
+    });
+
     document.getElementById('production-service-brief-form').addEventListener('submit', function (event) {
       event.preventDefault();
       if (!this.reportValidity()) return;
       const data = new FormData(this);
-      const body = [...data.entries()].map(([key, value]) => `${key.replaceAll('_', ' ')}: ${value || '—'}`).join('\n');
+      let body = [...data.entries()].filter(([key]) => key !== 'attachment').map(([key, value]) => `${key.replaceAll('_', ' ')}: ${value || '—'}`).join('\n');
+      if (attachmentInput.files[0]) body += `\n\n${attachEmailNote}\n${attachmentInput.files[0].name}`;
       const subject = encodeURIComponent(`Produktionsbriefing — ${data.get('company')}`);
       window.location.href = `mailto:hello@instantwaves.com?subject=${subject}&body=${encodeURIComponent(body)}`;
       document.getElementById('brief-status').textContent = 'Deine E-Mail-App sollte sich mit dem ausgefüllten Briefing öffnen. Falls nicht, schreib direkt an hello@instantwaves.com.';
     });
+  </script>
+  <button class="film-to-top" type="button" aria-label="Zurück nach oben" aria-hidden="true" tabindex="-1">Nach oben <span aria-hidden="true">↑</span></button>
+  <script>
+    (function () {
+      const button = document.querySelector(".film-to-top");
+      const hero = document.querySelector(".film-hero");
+      if (!button || !hero) return;
+      function updateButton() {
+        const visible = window.scrollY > hero.offsetHeight;
+        button.classList.toggle("is-visible", visible);
+        button.setAttribute("aria-hidden", String(!visible));
+        button.tabIndex = visible ? 0 : -1;
+      }
+      button.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      window.addEventListener("scroll", updateButton, { passive: true });
+      updateButton();
+    }());
+  </script>
+
+  <script>
+    (function () {
+      const button = document.querySelector('#production-service-brief-form button[type="submit"]');
+      if (!button) return;
+      const lang = document.documentElement.lang.slice(0, 2);
+      const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const timezone = 'Europe/Berlin';
+      const labels = {
+        en: { soon: 'Get a quote in 1h', by: (hour, weekday) => `Get a quote by ${hour}h ${weekday}` },
+        de: { soon: 'Angebot in 1 Std.', by: (hour, weekday) => `Angebot bis ${weekday}, ${hour} Uhr` },
+        fr: { soon: 'Recevez un devis sous 1 h', by: (hour, weekday) => `Recevez un devis ${weekday} avant ${hour} h` }
+      }[lang] || { soon: 'Get a quote in 1h', by: (hour, weekday) => `Get a quote by ${hour}h ${weekday}` };
+      function parts(date, zone) {
+        return Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+          timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(date).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
+      }
+      function berlinWallTimeToDate(year, month, day, hour) {
+        const target = Date.UTC(year, month - 1, day, hour, 0, 0);
+        let instant = target;
+        for (let i = 0; i < 4; i++) {
+          const wall = parts(new Date(instant), timezone);
+          instant += target - Date.UTC(+wall.year, +wall.month - 1, +wall.day, +wall.hour, +wall.minute, 0);
+        }
+        return new Date(instant);
+      }
+      function updateQuoteLabel() {
+        const now = new Date();
+        const berlin = parts(now, timezone);
+        const year = +berlin.year, month = +berlin.month, day = +berlin.day, hour = +berlin.hour;
+        const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+        let daysAhead = 0;
+        if (weekday === 6 || weekday === 0 || (weekday === 5 && hour >= 17)) {
+          daysAhead = ((1 - weekday + 7) % 7) || 7;
+        } else if (hour >= 18) {
+          daysAhead = 1;
+        } else {
+          button.innerHTML = `${labels.soon} <span>↗</span>`;
+          return;
+        }
+        const deadlineDate = new Date(Date.UTC(year, month - 1, day + daysAhead));
+        const deadline = berlinWallTimeToDate(deadlineDate.getUTCFullYear(), deadlineDate.getUTCMonth() + 1, deadlineDate.getUTCDate(), 10);
+        const local = parts(deadline, visitorZone);
+        const localWeekday = new Intl.DateTimeFormat(lang, { timeZone: visitorZone, weekday: 'long' }).format(deadline);
+        button.innerHTML = `${labels.by(local.hour, localWeekday)} <span>↗</span>`;
+      }
+      updateQuoteLabel();
+      window.addEventListener('focus', updateQuoteLabel);
+      window.setInterval(updateQuoteLabel, 60000);
+    }());
   </script>
 </body>
 </html>

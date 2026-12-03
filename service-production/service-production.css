@@ -14,6 +14,13 @@
 @media(max-width:760px){.film-header nav{display:none}.film-locations,.film-work{padding:78px 25px}.film-locations-head,.film-work-head{display:block;margin-bottom:40px}.film-locations-head>p,.film-work-head>p{margin-top:20px}.film-map-layout{display:block}.film-map{max-width:340px;margin-bottom:40px}.film-location-copy{max-width:none}.film-case-grid{grid-template-columns:1fr}.film-case:last-child{grid-column:auto}.film-case{min-height:340px}.film-team{padding:80px 25px;display:block}.film-team>div:first-child{margin-bottom:42px}.film-incentives{padding:75px 25px;display:block}.film-incentives>div:last-child{margin-top:25px}.film-contact{display:block;padding:70px 25px}.film-contact h2{font-size:68px}.brief-form{margin-top:38px;padding:20px}.brief-form-grid{grid-template-columns:1fr}.brief-form .brief-full{grid-column:auto}.map-caption{right:1%}}
 .film-work .film-kicker{color:#777970}
 
+/* Compact language links remain available when the main navigation collapses on mobile. */
+.film-header .film-language-switch{display:flex;gap:8px;font-size:11px;letter-spacing:.06em}
+.film-header .film-language-switch a{padding:5px 2px;border-bottom:1px solid transparent}
+.film-header .film-language-switch a:hover,.film-header .film-language-switch a:focus-visible{border-color:var(--iw-teal)}
+.film-header .film-language-switch a[aria-current="page"]{border-color:var(--fp-ink)}
+@media(max-width:760px){.film-header .film-language-switch{display:flex;gap:6px;margin-left:auto;margin-right:15px}.film-header .film-language-switch a{font-size:10px}}
+
 /* Instant Waves brand direction, based on the supplied site references. */
 :root{--fp-ink:#171b1a;--fp-paper:#fff;--fp-muted:#48514d;--fp-line:#171b1a;--fp-accent:#ffed00;--iw-teal:#009f91;--iw-pink:#ed4d98;--iw-yellow:#ffed00}
 body.film-page{background:#fff;color:var(--fp-ink);font-family:'Source Sans Pro',sans-serif}
@@ -123,3 +130,24 @@ body.film-page{background:#fff;color:var(--fp-ink);font-family:'Source Sans Pro'
 @media(prefers-reduced-motion:reduce){.work-card,.work-card-visual img,.work-card-visual video{transition:none}.work-card:hover,.work-card:focus-visible{transform:none}}
 
 .film-showreel{position:relative;overflow:hidden;padding:clamp(72px,9vw,120px) 7.5%;background:#171b1a;color:#fff}.film-showreel:before{content:'IW';position:absolute;right:-.04em;top:-.32em;color:#ffffff08;font:700 clamp(220px,42vw,560px)/1 'Oswald',sans-serif;letter-spacing:-.1em;pointer-events:none}.film-showreel-inner{position:relative;z-index:1;max-width:1220px;margin:auto}.film-showreel-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:34px}.film-showreel .film-kicker{color:var(--iw-yellow);margin-bottom:18px}.film-showreel h2{margin:0;color:#fff;font-size:clamp(58px,8vw,108px);line-height:.88}.film-showreel h2 i{color:var(--iw-pink)}.film-showreel-meta{min-width:220px;padding:0 0 7px 20px;border-left:3px solid var(--iw-teal)}.film-showreel-meta span,.film-showreel-foot{font:500 10px/1.3 'Oswald',sans-serif;letter-spacing:.14em;color:var(--iw-yellow)}.film-showreel-meta p{font-size:14px;line-height:1.55;color:#d4d7d4;margin:13px 0 0}.film-showreel-frame{position:relative;width:min(100%,980px);margin:0 auto;border:10px solid var(--iw-yellow);box-shadow:14px 14px 0 var(--iw-pink);background:#050606}.film-showreel-frame:before{content:'';position:absolute;z-index:2;left:-10px;top:-10px;width:42px;height:7px;background:var(--iw-teal)}.film-showreel-frame video{display:block;width:100%;aspect-ratio:16/9;max-height:560px;object-fit:contain;background:#050606}.film-showreel-foot{width:min(100%,980px);margin:26px auto 0;display:flex;justify-content:space-between;gap:20px;font-size:9px;color:#c5cbc7}@media(max-width:760px){.film-showreel{padding:68px 25px 74px}.film-showreel-head{display:block;margin-bottom:28px}.film-showreel h2{font-size:clamp(58px,15vw,84px)}.film-showreel-meta{margin-top:24px}.film-showreel-frame{border-width:6px;box-shadow:8px 8px 0 var(--iw-pink)}.film-showreel-frame:before{left:-6px;top:-6px}.film-showreel-frame video{max-height:360px}.film-showreel-foot{font-size:8px;flex-wrap:wrap;margin-top:22px}}
+
+
+/* Floating return-to-top control, revealed after the hero. */
+.film-to-top{position:fixed;z-index:30;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:12px;padding:12px 15px;border:2px solid var(--fp-ink);background:var(--iw-yellow);color:var(--fp-ink);font:500 13px/1 'Oswald',sans-serif;letter-spacing:.04em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.film-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.film-to-top span{font:600 16px/1 'Source Sans Pro',sans-serif;color:var(--iw-teal)}
+.film-to-top:focus-visible{outline:3px solid var(--iw-pink);outline-offset:3px}
+@media(max-width:760px){.film-to-top{right:15px;bottom:15px;padding:10px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.film-to-top{transition:none}}
+
+.brief-upload-field{position:relative}
+.brief-upload-field>label:first-child{margin-bottom:2px}
+.brief-upload-drop{min-height:84px;justify-content:center;align-items:center;gap:6px;padding:16px;border:2px dashed var(--iw-teal);background:#f5f4ef;text-align:center;color:var(--fp-ink);cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.brief-upload-drop strong{font-size:12px}
+.brief-upload-drop span{font-size:10px;font-weight:400;letter-spacing:0;color:#55564f}
+.brief-upload-drop:hover,.brief-upload-drop.is-dragging,.brief-upload-field:focus-within .brief-upload-drop{background:#e5f5f2;border-color:var(--iw-pink)}
+.brief-upload-drop:focus-visible{outline:2px solid var(--iw-pink);outline-offset:2px}
+.brief-attachment{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.brief-attachment-name{display:block;margin-top:7px;font-size:10px;color:#007f75}
+.brief-attachment-name.has-error{color:#a11616}
+@media(prefers-reduced-motion:reduce){.brief-upload-drop{transition:none}}
