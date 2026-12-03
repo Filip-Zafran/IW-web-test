@@ -17,7 +17,7 @@
     <a class="film-logo" href="/" aria-label="Instant Waves preview home"><img src="https://www.instantwaves.de/wp-content/uploads/2023/02/IW_Logo_Black.png" alt="Instant Waves"><span>INSTANT WAVES</span></a>
     <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#locations">Germany</a><a href="#work">Production service work</a><a href="#team">Team</a></nav>
     <nav class="film-language-switch" aria-label="Choose language"><a href="./" lang="en" aria-current="page">EN</a><a href="../de/service-production/" lang="de">DE</a><a href="../fr/service-production/" lang="fr">FR</a></nav>
-    <a class="film-header-cta" href="#brief">Send a brief <span>↗</span></a>
+    <a class="film-header-cta" href="#brief">Get a quote in 1h <span>↗</span></a>
   </header>
   <div class="iw-ticker ticker-yellow ticker-stack" style="--stack:0" aria-hidden="true"><div class="iw-ticker-track"><span>PRODUCTION SERVICE // GERMANY // INSTANT WAVES // PRODUCTION SERVICE // GERMANY //</span><span>PRODUCTION SERVICE // GERMANY // INSTANT WAVES // PRODUCTION SERVICE // GERMANY //</span></div></div>
 
@@ -246,8 +246,8 @@
 
   <script>
     (function () {
-      const button = document.querySelector('#production-service-brief-form button[type="submit"]');
-      if (!button) return;
+      const buttons = document.querySelectorAll('.film-header-cta, #production-service-brief-form button[type="submit"]');
+      if (!buttons.length) return;
       const lang = document.documentElement.lang.slice(0, 2);
       const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const timezone = 'Europe/Berlin';
@@ -282,14 +282,14 @@
         } else if (hour >= 18) {
           daysAhead = 1;
         } else {
-          button.innerHTML = `${labels.soon} <span>↗</span>`;
+          buttons.forEach(button => { button.innerHTML = `${labels.soon} <span>↗</span>`; });
           return;
         }
         const deadlineDate = new Date(Date.UTC(year, month - 1, day + daysAhead));
         const deadline = berlinWallTimeToDate(deadlineDate.getUTCFullYear(), deadlineDate.getUTCMonth() + 1, deadlineDate.getUTCDate(), 10);
         const local = parts(deadline, visitorZone);
         const localWeekday = new Intl.DateTimeFormat(lang, { timeZone: visitorZone, weekday: 'long' }).format(deadline);
-        button.innerHTML = `${labels.by(local.hour, localWeekday)} <span>↗</span>`;
+        buttons.forEach(button => { button.innerHTML = `${labels.by(local.hour, localWeekday)} <span>↗</span>`; });
       }
       updateQuoteLabel();
       window.addEventListener('focus', updateQuoteLabel);
